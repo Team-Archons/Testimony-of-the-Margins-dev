@@ -9,6 +9,7 @@ public class TalkManager : MonoBehaviour
     public static TalkManager Instance { get; private set; }
 
     [SerializeField] private Image dialogueBox;
+    [SerializeField] private GameObject eventSystemRoot;
 
     [SerializeField] private TMP_Text ScriptText_dialogue;
     private string[] dialogueLines;
@@ -25,6 +26,7 @@ public class TalkManager : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
+            gameObject.SetActive(false);
             Destroy(gameObject);
             return;
         }
@@ -38,6 +40,10 @@ public class TalkManager : MonoBehaviour
             Debug.LogError("TalkManager requires a dialogue box, text, and PlayerController.", this);
         if (dialogueBox != null)
             dialogueBox.gameObject.SetActive(false);
+
+        // 씬 로드 순서와 무관하게 살아남은 관리자의 입력 모듈만 활성화한다.
+        if (eventSystemRoot != null)
+            eventSystemRoot.SetActive(true);
     }
 
     private void OnDestroy()
